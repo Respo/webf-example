@@ -20,6 +20,10 @@
               textarea $ {} (:value text) (:placeholder |Content)
                 :style $ merge ui/expand ui/textarea $ {} (:height 320)
                 :on-input $ fn (e d!)
+                  hint-fn $ Fn respo.schema/RespoEvent
+                    Fn schema/Action (-> Unit) (:features :io :state)
+                    -> Unit
+                    :features :io :state
                   d! $ schema/Action :set-content $ event-value e
               div
                 {} $ :style ui/expand
